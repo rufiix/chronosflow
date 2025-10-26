@@ -1,0 +1,41 @@
+server:
+  port: 9000
+
+spring:
+  application:
+    name: chronos-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        - id: chronos-ingestor
+          uri: lb://CHRONOS-INGESTOR
+          predicates:
+            - Path=/api/v1/events/**
+        - id: chronos-query-api
+          uri: lb://CHRONOS-QUERY-API
+          predicates:
+            - Path=/api/v1/events/search/**, /api/v1/analytics/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: https://your-auth-server.com/.well-known/jwks.json # Replace with your auth server's JWK set URI
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always

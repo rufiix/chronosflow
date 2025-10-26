@@ -1,0 +1,29 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: chronos-storage-writer
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: "storage-writer-group"
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.chronosflow.common.dto"
+  elasticsearch:
+    uris: http://localhost:9200
+
+kafka:
+  topic:
+    input: "events.enriched"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always

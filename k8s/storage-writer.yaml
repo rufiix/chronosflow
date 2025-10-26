@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chronos-storage-writer
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: chronos-storage-writer
+  template:
+    metadata:
+      labels:
+        app: chronos-storage-writer
+    spec:
+      containers:
+        - name: chronos-storage-writer
+          image: your-repo/chronos-storage-writer:latest # Replace with your image repo
+          ports:
+            - containerPort: 8084
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chronos-storage-writer
+spec:
+  selector:
+    app: chronos-storage-writer
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8084
+  type: ClusterIP

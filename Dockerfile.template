@@ -1,0 +1,17 @@
+# Stage 1: Build the application
+FROM maven:3.8.4-openjdk-17 AS build
+WORKDIR /app
+COPY pom.xml .
+COPY chronos-common/pom.xml ./chronos-common/
+COPY ${MODULE_DIR}/pom.xml ./${MODULE_DIR}/
+RUN mvn dependency:go-offline -B -f pom.xml
+COPY . .
+RUN mvn clean install -pl ${MODULE_DIR} -am
+
+# Stage 2: Create the final image
+FROM openjdk:17-jdk-slim
+WORKDIR /app
+ARG JAR_FILE=${MODULE_DIR}/target/${MODULE_NAME}-*.jar
+COPY --from=build /app/${JAR_FILE} app.jar
+EXPOSE 8080
+ENTRYPOINT ["java","-jar","app.jar"]

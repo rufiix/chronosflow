@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chronos-ingestor
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: chronos-ingestor
+  template:
+    metadata:
+      labels:
+        app: chronos-ingestor
+    spec:
+      containers:
+        - name: chronos-ingestor
+          image: your-repo/chronos-ingestor:latest # Replace with your image repo
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"

@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chronos-registry
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chronos-registry
+  template:
+    metadata:
+      labels:
+        app: chronos-registry
+    spec:
+      containers:
+        - name: chronos-registry
+          image: your-repo/chronos-registry:latest # Replace with your image repo
+          ports:
+            - containerPort: 8761
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chronos-registry
+spec:
+  selector:
+    app: chronos-registry
+  ports:
+    - protocol: TCP
+      port: 8761
+      targetPort: 8761
+  type: ClusterIP
